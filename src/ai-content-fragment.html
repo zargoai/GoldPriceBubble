@@ -1,0 +1,100 @@
+<section id="view-ai" class="view">
+  <div class="ai-page">
+    <div class="ai-page-head">
+      <div>
+        <h2>理解最新变化，核对近期背景</h2>
+        <p class="panel-description">结合已有行情与市场材料解释价格变化，不提供买卖建议。</p>
+      </div>
+      <div class="ai-head-actions">
+        <button class="btn gp-btn-secondary" data-ai-action="settings">API 设置</button>
+        <button class="btn gp-btn-primary" id="ai-generate" data-ai-action="generate">生成金市解读</button>
+        <button class="btn gp-btn-secondary" id="ai-cancel" data-ai-action="cancel" hidden>取消</button>
+      </div>
+    </div>
+
+    <div class="ai-market-strip" aria-label="当前行情">
+      <div><span>国际黄金</span><strong id="ai-quote-usd">—</strong><small>USD/oz</small></div>
+      <div><span>国内黄金</span><strong id="ai-quote-cny">—</strong><small>CNY/g</small></div>
+      <div><span>已录入持仓</span><strong id="ai-trade-count">—</strong><small>个仓库</small></div>
+    </div>
+
+    <details class="style-panel ai-settings" id="ai-settings">
+      <summary>API 连接 <span id="ai-connection-label">尚未配置</span></summary>
+      <p class="panel-description">支持千问、DeepSeek 等提供兼容接口的模型服务。获取模型列表不生成解读；测试连接会发送一次短请求。</p>
+      <div class="ai-config-grid">
+        <label class="ai-key-field">请求地址<input id="ai-base-url" type="url" placeholder="请输入请求地址" maxlength="2000" autocomplete="off" spellcheck="false" /></label>
+        <label class="ai-key-field">API 密钥<input id="ai-key" type="password" placeholder="填写 API 密钥" maxlength="2500" autocomplete="new-password" spellcheck="false" /></label>
+        <div class="ai-model-field ai-key-field">
+          <div class="ai-model-label"><label for="ai-model">模型</label><button type="button" class="ai-model-refresh" id="ai-model-refresh" data-ai-action="models">获取模型</button></div>
+          <div class="ai-model-picker" id="ai-model-picker">
+            <div class="ai-model-input"><input id="ai-model" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ai-model-options" placeholder="选择或输入模型名称" maxlength="160" autocomplete="off" spellcheck="false" /><button type="button" id="ai-model-toggle" aria-label="展开模型列表" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <ul id="ai-model-options" role="listbox" aria-label="可用模型" hidden></ul>
+          </div>
+          <p id="ai-model-hint" class="ai-model-hint" role="status" aria-live="polite">填写地址和密钥后自动获取，也可手动输入。</p>
+        </div>
+      </div>
+      <details class="ai-advanced"><summary>高级设置</summary><label for="ai-protocol">接口格式</label><select id="ai-protocol"><option value="chat_completions">OpenAI 兼容（Chat Completions）</option><option value="responses">Responses</option></select></details>
+      <div class="ai-config-footer">
+        <p class="panel-description" id="ai-key-hint">密钥由后端保存，不随普通配置导出。</p>
+        <div class="ai-button-row">
+          <button class="btn gp-btn-secondary" data-ai-action="clear-key">清除密钥</button>
+          <button class="btn gp-btn-secondary" data-ai-action="test">保存并测试</button>
+          <button class="btn gp-btn-primary" data-ai-action="save">保存设置</button>
+        </div>
+      </div>
+    </details>
+
+    <div id="ai-status" class="ai-status" role="status" aria-live="polite">按需生成，不会自动调用 AI。</div>
+
+    <div id="ai-progress" class="style-panel ai-progress" hidden>
+      <strong id="ai-progress-stage" role="status" aria-live="polite">准备行情</strong>
+      <p id="ai-progress-message"></p>
+      <p id="ai-progress-clock" aria-live="off"></p>
+      <p id="ai-progress-note" class="ai-progress-note">资料返回后逐段展示。可切换页面，任务继续。</p>
+    </div>
+
+    <div class="ai-content-grid">
+      <div class="style-panel ai-report-panel">
+        <div class="ai-report-head"><h3 class="section-title">金市解读</h3><button class="btn btn-small gp-btn-secondary" id="ai-copy" data-ai-action="copy" hidden>复制解读</button></div>
+        <section id="ai-current" class="ai-current" hidden>
+          <div class="ai-report-head"><h3 class="section-title">本次生成</h3><button class="btn btn-small gp-btn-secondary" id="ai-copy-current" data-ai-action="copy-current">复制本次已核对内容</button></div>
+          <div id="ai-current-result"></div>
+        </section>
+        <div id="ai-report">
+          <div class="ai-empty">
+            <svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true"><path d="M7 30h26M10 24l7-7 6 4 8-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2" fill="currentColor"/></svg>
+            <h3>等待生成第一份解读</h3>
+            <p>配置 API 后，点击「生成金市解读」。</p>
+            <p>先展示行情事实，再展示有证据支持的解读与后续关注。</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ai-inputs">
+        <div class="style-panel">
+          <h3 class="section-title">本次分析</h3>
+          <label class="ai-option-label" for="ai-focus">关注范围</label>
+          <select id="ai-focus" class="ai-focus"><option value="latest">最新变化＋近一周背景</option><option value="week">近期回顾（近一周）</option><option value="custom">阶段回顾（按可用数据）</option></select>
+          <div id="ai-custom-range" hidden><label class="ai-option-label" for="ai-range-start">开始日期</label><input id="ai-range-start" type="date" /><label class="ai-option-label" for="ai-range-end">结束日期</label><input id="ai-range-end" type="date" /><p class="panel-description">以实际可用数据为准，未提供的历史区间不会补造。</p></div>
+          <label class="ai-check"><input id="ai-include-trades" type="checkbox" /><span>结合我的持仓信息</span></label>
+          <label class="ai-check"><input id="ai-confirm-cost" type="checkbox" /><span>确认成本按当前净投入口径录入</span></label>
+          <label class="ai-check"><input id="ai-segmented" type="checkbox" checked /><span>分段核对与展示</span></label>
+          <label class="ai-check"><input id="ai-watch" type="checkbox" checked /><span>分段增加有来源的后续关注事项</span></label>
+          <label class="ai-check"><input id="ai-repair" type="checkbox" /><span>失败时尝试修订一次（增加调用）</span></label>
+          <p class="panel-description">单批通常最多 3 次模型请求；分段最多 5 次，开启修订最多再增加 2 次。服务商可能另计搜索费用。没有合格关注资料时跳过该段。</p>
+          <button class="btn btn-small gp-btn-secondary" data-ai-action="data-only">仅整理行情（不调用模型）</button>
+          <p class="panel-description" id="ai-trade-hint">默认不发送持仓信息；录入时间不等于实际成交时间。</p>
+          <p class="ai-input-note" id="ai-data-hint">先整理当前行情，结合最新区间与近一周背景。</p>
+        </div>
+        <div class="style-panel ai-news-panel">
+          <div class="ai-news-head"><h3 class="section-title">AI 资讯检索</h3><span id="ai-news-count">0 条</span></div>
+          <p class="panel-description">使用你配置的 API 和所选模型，检索最新事件与近一周背景，按信息增量筛选；来源不足时保留已有资料，不凑条数。</p>
+          <p id="ai-news-status" class="ai-input-note" role="status" aria-live="polite">生成解读时联网检索，也可单独检索；进入页面不调用 AI。</p>
+          <div id="ai-news-list" class="ai-news-list"></div>
+          <button class="btn btn-small gp-btn-secondary" id="ai-news-refresh" data-ai-action="refresh-news">AI 检索资讯</button>
+          <p class="panel-description ai-news-disclaimer">联网能力取决于所选 API 和模型，可能产生服务商费用。摘要与日期由 AI 提取，请以原文为准。普通检索默认复用 5 分钟，近期回顾可更长；单独检索会刷新，缓存不保证实时覆盖。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

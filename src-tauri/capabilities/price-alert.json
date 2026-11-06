@@ -1,0 +1,11 @@
+{
+  "identifier": "price-alert",
+  "description": "Local desktop price alert popup events",
+  "local": true,
+  "windows": [
+    "price-alert"
+  ],
+  "permissions": [
+    "core:event:default"
+  ]
+}

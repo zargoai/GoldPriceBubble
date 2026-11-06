@@ -1,0 +1,39 @@
+name: Source checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: npm ci
+      - run: Copy-Item src/config.example.js src/config.js
+      - run: python scripts/check-public-source.py
+      - run: npm run frontend:build
+      - run: npm run test:frontend
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - run: npm run check
+      - run: npm test

@@ -1,0 +1,108 @@
+.tdesign-manager-shell #view-ai { max-width: 1180px; }
+.tdesign-manager-shell #view-ai [hidden] { display: none !important; }
+.tdesign-manager-shell .ai-page { display: grid; gap: 16px; color: var(--text-primary); }
+.tdesign-manager-shell :is(.ai-page-head h2, .ai-market-strip strong, .ai-finding h4, .ai-report-section > h3) { color: var(--text-primary); }
+.tdesign-manager-shell .ai-page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.tdesign-manager-shell .ai-page-head h2 { margin: 0 0 6px; font-size: 18px; line-height: 28px; font-weight: 600; }
+.tdesign-manager-shell :is(.ai-head-actions, .ai-button-row) { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tdesign-manager-shell .ai-market-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tdesign-manager-shell .ai-market-strip > div { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; padding: 16px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-card); }
+.tdesign-manager-shell .ai-market-strip span { width: 100%; color: var(--text-secondary); font-size: 12px; }
+.tdesign-manager-shell .ai-market-strip strong { font-size: 20px; font-weight: 600; }
+.tdesign-manager-shell .ai-market-strip small { color: var(--text-secondary); font-size: 11px; }
+.tdesign-manager-shell .ai-settings > summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 14px; font-weight: 500; gap: 12px; }
+.tdesign-manager-shell .ai-settings > summary::before { content: '+'; color: var(--text-secondary); }
+.tdesign-manager-shell .ai-settings[open] > summary::before { content: '−'; }
+.tdesign-manager-shell .ai-settings > summary span { margin-left: auto; color: var(--text-secondary); font-size: 12px; font-weight: 400; }
+.tdesign-manager-shell .ai-settings[open] > summary { margin-bottom: 16px; }
+.tdesign-manager-shell .ai-config-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.tdesign-manager-shell :is(.ai-config-grid, .ai-news-fields) label { display: grid; gap: 8px; min-width: 0; color: var(--text-secondary); font-size: 12px; }
+.tdesign-manager-shell :is(.ai-config-grid, .ai-news-fields) :is(input, textarea, select) { width: 100%; padding: 8px 10px; min-width: 0; line-height: 20px; border: 1px solid var(--border-color); }
+.tdesign-manager-shell .ai-key-field { grid-column: 1 / -1; }
+.tdesign-manager-shell .ai-model-field { min-width: 0; }
+.tdesign-manager-shell .ai-model-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--text-secondary); }
+.tdesign-manager-shell .ai-model-refresh { display: inline-flex; align-items: center; padding: 0; min-height: 20px; border: 0; background: transparent; color: var(--accent-primary); font: inherit; font-size: 12px; cursor: pointer; }
+.tdesign-manager-shell .ai-model-refresh:disabled { color: var(--text-secondary); cursor: default; }
+.tdesign-manager-shell .ai-model-picker { position: relative; }
+.tdesign-manager-shell .ai-model-input { position: relative; }
+.tdesign-manager-shell .ai-config-grid #ai-model { display: block; width: 100%; height: 40px; padding: 8px 42px 8px 12px; border-radius: 7px; font-size: 14px; }
+.tdesign-manager-shell #ai-model-toggle { position: absolute; top: 1px; right: 1px; bottom: 1px; display: flex; align-items: center; justify-content: center; width: 36px; height: auto; min-height: 0; margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0 6px 6px 0; color: var(--text-secondary); cursor: pointer; }
+.tdesign-manager-shell #ai-model-toggle svg { display: block; flex-shrink: 0; transition: transform .15s; }
+.tdesign-manager-shell #ai-model-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.tdesign-manager-shell #ai-model-toggle:hover { background: var(--bg-hover); color: var(--text-primary); }
+.tdesign-manager-shell #ai-model-options { position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 30; padding: 4px; margin: 0; max-height: 220px; overflow-y: auto; overscroll-behavior: contain; list-style: none; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-card); box-shadow: 0 6px 20px #00000014; }
+.tdesign-manager-shell #ai-model-options li { padding: 8px 10px; border-radius: 5px; min-height: 34px; font-size: 13px; line-height: 20px; overflow-wrap: anywhere; cursor: pointer; color: var(--text-primary); }
+.tdesign-manager-shell #ai-model-options.opens-up { top: auto; bottom: calc(100% + 5px); }
+.tdesign-manager-shell #ai-model-options li[aria-selected="true"], .tdesign-manager-shell #ai-model-options li:hover { background: var(--bg-active); color: var(--accent-primary); }
+.tdesign-manager-shell #ai-model-options li.ai-model-empty { cursor: default; color: var(--text-secondary); }
+.tdesign-manager-shell .ai-model-hint { margin: 7px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 20px; overflow-wrap: anywhere; }
+.tdesign-manager-shell .ai-model-hint.is-error { color: var(--desktop-danger); }
+.tdesign-manager-shell .ai-advanced { margin-bottom: 16px; font-size: 12px; color: var(--text-secondary); }
+.tdesign-manager-shell .ai-advanced summary { cursor: pointer; margin-bottom: 10px; }
+.tdesign-manager-shell .ai-advanced label { display: block; margin-bottom: 7px; }
+.tdesign-manager-shell .ai-advanced select { width: min(100%, 360px); min-height: 36px; font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-primary); color: var(--text-primary); }
+.tdesign-manager-shell .ai-endpoint-hint { overflow-wrap: anywhere; line-height: 20px; font-size: 11px; }
+.tdesign-manager-shell .ai-config-footer { display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+.tdesign-manager-shell .ai-status { min-height: 20px; line-height: 20px; font-size: 12px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.tdesign-manager-shell .ai-status.is-error { color: var(--desktop-danger); }
+.tdesign-manager-shell .ai-content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; }
+.tdesign-manager-shell .ai-report-head { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 16px; }
+.tdesign-manager-shell .ai-report-head .section-title { margin: 0; }
+.tdesign-manager-shell .ai-empty { min-height: 290px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 8px; text-align: center; color: var(--text-secondary); }
+.tdesign-manager-shell .ai-empty svg { color: var(--desktop-accent); margin-bottom: 6px; }
+.tdesign-manager-shell .ai-empty h3 { color: var(--text-primary); font-size: 15px; font-weight: 500; margin: 0; }
+.tdesign-manager-shell .ai-empty p { margin: 0; font-size: 12px; line-height: 21px; }
+.tdesign-manager-shell .ai-inputs { display: grid; gap: 16px; min-width: 0; }
+.tdesign-manager-shell .ai-check { display: flex; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 10px; cursor: pointer; }
+.tdesign-manager-shell .ai-check input { width: 16px; height: 16px; accent-color: #0052d9; }
+.tdesign-manager-shell .ai-input-note { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-size: 12px; line-height: 21px; }
+.tdesign-manager-shell .ai-news-head { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+.tdesign-manager-shell .ai-news-head .section-title { margin-bottom: 12px; }
+.tdesign-manager-shell .ai-news-head > span { color: var(--text-secondary); font-size: 11px; }
+.tdesign-manager-shell .ai-news-panel summary { cursor: pointer; font-size: 12px; color: var(--desktop-accent); line-height: 24px; }
+.tdesign-manager-shell .ai-news-fields { display: grid; gap: 12px; margin-top: 12px; }
+.tdesign-manager-shell .ai-news-fields textarea { resize: vertical; min-height: 100px; }
+.tdesign-manager-shell .ai-news-list { display: grid; gap: 8px; margin: 12px 0; }
+.tdesign-manager-shell .ai-news-item { background: var(--desktop-soft); border-radius: 7px; padding: 10px; font-size: 12px; line-height: 21px; overflow-wrap: anywhere; }
+.tdesign-manager-shell .ai-news-item summary { color: var(--text-primary); line-height: 21px; }
+.tdesign-manager-shell .ai-news-item p { margin: 8px 0 0; }
+.tdesign-manager-shell :is(.ai-news-meta, .ai-news-link) { font-size: 11px; color: var(--text-secondary); }
+.tdesign-manager-shell .ai-news-disclaimer { margin-top: 12px; }
+.tdesign-manager-shell .ai-news-item button { background: transparent; color: var(--text-secondary); border: 0; cursor: pointer; flex-shrink: 0; }
+.tdesign-manager-shell .ai-report-summary { padding: 14px 16px; background: var(--desktop-soft); border-radius: 8px; line-height: 24px; font-size: 14px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tdesign-manager-shell .ai-report-meta { color: var(--text-secondary); font-size: 11px; line-height: 20px; margin: 0 0 22px; overflow-wrap: anywhere; }
+.tdesign-manager-shell .ai-report-section { margin-top: 24px; }
+.tdesign-manager-shell .ai-report-section > h3 { font-size: 15px; font-weight: 600; margin: 0 0 16px; }
+.tdesign-manager-shell .ai-finding { margin: 0 0 18px; }
+.tdesign-manager-shell .ai-finding h4 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+.tdesign-manager-shell .ai-finding p { font-size: 13px; line-height: 24px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tdesign-manager-shell .ai-evidence { display: inline-block; margin: 8px 6px 0 0; padding: 2px 7px; border-radius: 5px; background: var(--desktop-soft); color: var(--text-secondary); font-size: 11px; }
+.tdesign-manager-shell .ai-report-limits { border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 20px; font-size: 12px; line-height: 22px; color: var(--text-secondary); }
+.tdesign-manager-shell .ai-report-limits p { margin: 0 0 6px; }
+.tdesign-manager-shell .ai-sources { margin-top: 20px; font-size: 12px; line-height: 22px; overflow-wrap: anywhere; }
+.tdesign-manager-shell .ai-sources summary { cursor: pointer; color: var(--text-secondary); }
+.tdesign-manager-shell .ai-source { padding-top: 12px; }
+.tdesign-manager-shell .ai-source p { margin: 2px 0; color: var(--text-secondary); white-space: pre-wrap; }
+@media (max-width: 1100px) {
+  .tdesign-manager-shell .ai-content-grid { grid-template-columns: 1fr; }
+  .tdesign-manager-shell .ai-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .tdesign-manager-shell .ai-config-grid, .tdesign-manager-shell .ai-inputs { grid-template-columns: 1fr; }
+  .tdesign-manager-shell .ai-market-strip { gap: 8px; }
+  .tdesign-manager-shell .ai-market-strip > div { padding: 12px; }
+  .tdesign-manager-shell .ai-market-strip strong { font-size: 17px; }
+  .tdesign-manager-shell .ai-page-head { gap: 12px; }
+}
+
+.tdesign-manager-shell a.ai-news-link { color: var(--primary-color, #2563eb); text-decoration: none; overflow-wrap: anywhere; }
+.tdesign-manager-shell a.ai-news-link:hover { text-decoration: underline; }
+.tdesign-manager-shell a.ai-news-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.tdesign-manager-shell a.ai-evidence { max-width: 100%; white-space: normal; }
+
+.tdesign-manager-shell .ai-progress { border-left: 3px solid var(--desktop-accent); }
+.tdesign-manager-shell .ai-progress p { margin: 8px 0 0; line-height: 21px; font-size: 12px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.tdesign-manager-shell .ai-progress-note { opacity: .85; }
+.tdesign-manager-shell .ai-current { border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px; }
+.tdesign-manager-shell .ai-focus { width: 100%; padding: 8px; margin: 8px 0 16px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-card); color: var(--text-primary); }
+.tdesign-manager-shell .ai-option-label { font-size: 12px; color: var(--text-secondary); }

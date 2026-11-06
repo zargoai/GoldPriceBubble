@@ -1,0 +1,11 @@
+{
+  "version": "2.4.0",
+  "notes": "Win7 兼容更新说明",
+  "pub_date": "2026-11-05T00:00:00Z",
+  "platforms": {
+    "windows-win7-x86_64": {
+      "url": "https://downloads.example.com/GoldPrice_2.4.0_win7_x64-setup.nsis.zip",
+      "signature": "REPLACE_WITH_YOUR_PACKAGE_SIGNATURE"
+    }
+  }
+}

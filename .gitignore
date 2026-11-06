@@ -1,0 +1,117 @@
+# ------------------------
+# Tauri / Rust 构建文件
+# ------------------------
+src-tauri/target/
+src-tauri/.win7/
+src-tauri/webview2-fixed-runtime/
+win7-artifacts/
+src-tauri/WixTools/
+*.exe
+*.msi
+*.deb
+*.AppImage
+*.dmg
+
+# ------------------------
+# Node.js
+# ------------------------
+node_modules/
+*.log
+
+# ------------------------
+# 配置文件（包含敏感信息）
+# ------------------------
+src/config.js
+.env
+.env.*
+!.env.example
+!**/.env.example
+src-tauri/tauri.*.local.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.sig
+
+# ------------------------
+# Python缓存文件
+# ------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+*.tmp
+*.spec
+
+# ------------------------
+# Jupyter Notebook
+# ------------------------
+.ipynb_checkpoints/
+
+# ------------------------
+# VSCode / IDE 相关
+# ------------------------
+.vscode/
+.idea/
+*.swp
+
+# ------------------------
+# Conda / 环境配置
+# ------------------------
+build/
+dist/
+env/
+.venv/
+venv/
+*.conda
+*.env
+
+# ------------------------
+# 压缩包 / 安装包
+# ------------------------
+*.zip
+*.tar.gz
+*.whl
+
+# ------------------------
+# Server
+# ------------------------
+server/downloads/
+server/goldprice-server
+server/goldprice-server.exe
+
+# ------------------------
+# 系统文件
+# ------------------------
+.DS_Store
+Thumbs.db
+
+# Tauri generated schemas
+src-tauri/gen/
+
+# Local work, diagnostics and user data
+.cursor/
+.history/
+.launched
+logs/
+update-cache/
+target*/
+src-tauri/target*/
+**/.gocache/
+**/data/
+**/postgres/
+remote-servers/market-stream/historyPrice/
+remote-servers/market-stream/klineData/
+src-tauri/assets/fonts/
+tauri-state*.json
+session-state.json
+client-identity.json
+bubble-position.json
+win7-pe-imports.txt
+*.bak
+*.tex
+help.txt
+docs/handoff-*.md

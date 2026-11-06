@@ -1,0 +1,84 @@
+/* Keep the real bubble and its settings preview on the same type scale. */
+.bubble-typography:is(.bubble, .bubble-preview-content) {
+  --bubble-type-size: 12px;
+  font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif;
+  font-size: var(--bubble-type-size);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content):not(.minimal) {
+  min-height: 0;
+  padding: 10px 12px;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) :is(.bubble-header, .preview-header) {
+  min-height: 0;
+  line-height: 14px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) :is(.title, .preview-title) {
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 1;
+  color: var(--bubble-text-secondary, var(--text-secondary));
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) .status-dot {
+  width: 7px;
+  height: 7px;
+  animation: none;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) :is(.bubble-lines, .preview-lines) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) :is(.line, .pnl-line, .preview-line) {
+  align-items: baseline;
+  gap: 18px;
+  min-height: calc(var(--bubble-type-size) * 1.5 + 6px);
+  padding: 3px 0;
+  line-height: 1.5;
+  transform: none;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) :is(.line-name, .preview-name) {
+  font-family: inherit;
+  font-size: var(--bubble-type-size);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) :is(.line-price, .preview-value) {
+  font-family: inherit;
+  font-size: var(--bubble-type-size);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  min-width: 7.5ch;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) .preview-line.pnl .preview-value {
+  font-weight: 600;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content) :is(.pnl-separator, .preview-separator) {
+  height: 1px;
+  margin: 5px 0;
+  flex-shrink: 0;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content).minimal :is(.bubble-header, .preview-header) {
+  display: none;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content).minimal :is(.bubble-lines, .preview-lines) {
+  padding: 2px 4px;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content).minimal :is(.line, .pnl-line, .preview-line) {
+  min-height: calc(var(--bubble-type-size) * 1.5 + 2px);
+  padding: 1px 0;
+  gap: 0;
+}
+.bubble-typography:is(.bubble, .bubble-preview-content).minimal :is(.line-price, .preview-value) {
+  font-size: var(--bubble-type-size);
+  line-height: 1.5;
+  letter-spacing: 0;
+  min-width: 7.5ch;
+}

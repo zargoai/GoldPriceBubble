@@ -1,0 +1,624 @@
+/* ========================================
+   GoldPrice Bubble - Modern Minimal Design
+   ======================================== */
+
+/* ===== CSS Variables ===== */
+:root {
+  --bubble-bg: rgba(247, 250, 255, 0.96);
+  --bubble-text: #18202c;
+  --bubble-text-secondary: #5f6b7d;
+  --bubble-font-color: ;
+  --bubble-border: rgba(0, 0, 0, 0.1);
+  --bubble-shadow:
+    0 0.2em 0.5em rgba(15, 23, 42, 0.11),
+    0 0.05em 0.18em rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  --bubble-shadow-hover:
+    0 0.24em 0.5em rgba(15, 23, 42, 0.13),
+    0 0.06em 0.2em rgba(15, 23, 42, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  --bubble-shadow-active:
+    0 0.16em 0.42em rgba(15, 23, 42, 0.12),
+    0 0.04em 0.16em rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --bubble-shadow-bleed: 0.5em;
+
+  --bubble-radius: 16px;
+  --bubble-padding: 10px;
+
+  --price-up: #ff3b30;
+  --price-down: #34c759;
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme - 浅色主题使用更深的绿色 */
+[data-theme="light"] {
+  --price-up: #d41f14;
+  --price-down: #0d8944;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bubble-bg: rgba(24, 28, 35, 0.96);
+  --bubble-text: #eef3fb;
+  --bubble-text-secondary: #a6b1c2;
+  --bubble-border: rgba(255, 255, 255, 0.1);
+  --bubble-shadow:
+    0 0.24em 0.5em rgba(0, 0, 0, 0.28),
+    0 0.06em 0.2em rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --bubble-shadow-hover:
+    0 0.28em 0.5em rgba(0, 0, 0, 0.32),
+    0 0.08em 0.22em rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --bubble-shadow-active:
+    0 0.18em 0.44em rgba(0, 0, 0, 0.30),
+    0 0.05em 0.18em rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --price-up: #ff3b30;
+  --price-down: #34c759;
+}
+
+/* Theme Colors - 更明显的主题差异 */
+[data-theme-color="blue"] {
+  --accent-color: #0052d9;
+  --bubble-bg: rgba(214, 228, 251, 0.96);
+  --bubble-border: rgba(0, 82, 217, 0.18);
+}
+
+[data-theme="light"][data-theme-color="blue"] {
+  --bubble-bg: rgba(214, 228, 251, 0.96);
+  --bubble-border: rgba(0, 82, 217, 0.18);
+}
+
+[data-theme="dark"][data-theme-color="blue"] {
+  --bubble-bg: rgba(24, 28, 35, 0.96);
+  --bubble-border: rgba(92, 140, 255, 0.22);
+}
+
+/* ===== Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+}
+
+html {
+  background: transparent !important;
+  overflow: visible;
+  scrollbar-width: none;
+  border: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif;
+  font-size: var(--gp-font-size-bubble, 12px);
+  font-weight: var(--gp-font-weight-bubble, 400);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: visible;
+  scrollbar-width: none;
+  -webkit-app-region: no-drag;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+html.bubble-booting #bubble-root {
+  visibility: hidden !important;
+}
+
+html.bubble-booting,
+html.bubble-booting body {
+  background: rgb(214, 228, 251) !important;
+}
+
+/* WebView2 109 on Windows 7 can software-render blur and long-lived compositor
+   layers. Keep the legacy build visually stable without taxing an idle CPU. */
+html[data-runtime-profile="win7"] *,
+html[data-runtime-profile="win7"] *::before,
+html[data-runtime-profile="win7"] *::after {
+  animation: none !important;
+  transition-duration: 0.001ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: auto !important;
+}
+
+html[data-runtime-profile="win7"] .bubble {
+  margin: 0 !important;
+  border-radius: var(--bubble-radius) !important;
+  box-shadow: none !important;
+}
+
+html[data-runtime-profile="win7"] .bubble:not(.minimal) {
+  border-color: var(--bubble-border);
+}
+
+html[data-runtime-profile="win7"].legacy-bubble-minimal,
+html[data-runtime-profile="win7"].legacy-bubble-minimal body {
+  background: rgb(1, 2, 3) !important;
+}
+html[data-runtime-profile="win7"].legacy-bubble-minimal body {
+  opacity: 1 !important;
+}
+
+html[data-runtime-profile="win7"] .bubble:hover,
+html[data-runtime-profile="win7"] .bubble.dragging {
+  box-shadow: none !important;
+}
+
+/* 禁用所有元素作为链接的行为，防止 WebView2 显示状态栏 */
+* {
+  -webkit-user-drag: none;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+
+/* 确保拖拽区域不显示链接预览 */
+[data-tauri-drag-region] {
+  -webkit-user-drag: none;
+  user-select: none;
+  cursor: move !important;
+  border: none;
+  outline: none;
+}
+
+/* ===== Bubble Container ===== */
+.bubble {
+  width: fit-content;
+  min-height: 80px;
+  margin: var(--bubble-shadow-bleed);
+  background: var(--bubble-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid transparent;
+  border-radius: var(--bubble-radius);
+  box-shadow: var(--bubble-shadow);
+  padding: var(--bubble-padding);
+  color: var(--bubble-text);
+  -webkit-app-region: no-drag;
+  cursor: move;
+  user-select: none;
+  will-change: transform, opacity, box-shadow, background-color, border-color;
+  transition:
+    background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.32s ease;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.bubble:hover {
+  border-color: var(--bubble-border);
+  box-shadow: var(--bubble-shadow-hover);
+  transform: none;
+}
+
+.bubble.dragging {
+  opacity: 1;
+  cursor: grabbing;
+  border-color: var(--bubble-border);
+  box-shadow: var(--bubble-shadow-hover);
+  transform: none;
+}
+
+/* Stealth/Moyu Mode - 摸鱼模式：半透明背景 */
+.bubble.moyu {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .bubble.moyu {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.bubble.moyu:hover,
+.bubble.moyu.dragging {
+  box-shadow: none !important;
+}
+
+.bubble.moyu .bubble-header,
+.bubble.moyu .line,
+.bubble.moyu .pnl-line {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Minimal Mode - 0存在感模式：仅数字+边框 */
+.bubble.minimal {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  width: fit-content !important ;
+  height: fit-content !important;
+}
+
+.bubble.minimal .bubble-header {
+  display: flex;
+  height: 18px;
+  background: rgba(100, 100, 100, 0.15);
+  -webkit-app-region: no-drag;
+  cursor: grab;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.bubble.minimal:hover .bubble-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bubble.minimal .bubble-header::before {
+  content: '⋮⋮';
+  color: rgba(150, 150, 150, 0.7);
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.bubble.minimal .bubble-header:hover {
+  background: rgba(100, 100, 100, 0.3);
+}
+
+.bubble.minimal .bubble-header:active {
+  cursor: grabbing;
+  background: rgba(100, 100, 100, 0.4);
+}
+
+.bubble.minimal .bubble-header .title,
+.bubble.minimal .bubble-header .status-dot {
+  display: none;
+}
+
+.bubble.minimal .bubble-lines {
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.bubble.minimal .line {
+  justify-content: flex-end;
+  padding: 1px 2px;
+  gap: 4px;
+  width: 100%;
+  max-width: none;
+  text-align: right;
+}
+
+.bubble.minimal .pnl-line {
+  justify-content: flex-end;
+  padding: 1px 2px;
+  gap: 4px;
+  width: 100%;
+  max-width: none;
+  text-align: right;
+}
+
+.bubble.minimal .line-name {
+  display: none;
+}
+
+.bubble.minimal .pnl-line .line-name {
+  display: none;
+}
+
+.bubble.minimal .line-price {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  display: inline-block;
+  min-width: 88px;
+  white-space: nowrap;
+  overflow: visible;
+  padding-inline: 1px;
+  text-align: right;
+}
+
+.bubble.minimal .line-currency {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.bubble.minimal .pnl-separator {
+  background: var(--border-color);
+  margin: 4px 0;
+}
+
+/* ===== Header ===== */
+.bubble-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--bubble-border);
+  transition:
+    opacity 0.24s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    margin 0.28s ease,
+    padding 0.28s ease;
+}
+
+.bubble-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
+  animation: bubbleStatusPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.status-dot.online {
+  background: #22c55e;
+}
+
+@keyframes bubbleStatusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.15); }
+}
+
+.title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bubble-text);
+  opacity: 0.7;
+}
+
+/* ===== Lines ===== */
+.bubble-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: visible;
+  padding-bottom: 0;
+  -webkit-app-region: no-drag;
+  transition: gap 0.28s ease, padding 0.28s ease, opacity 0.2s ease;
+}
+
+.bubble-lines::-webkit-scrollbar {
+  display: none;
+}
+
+.bubble-lines::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bubble-lines::-webkit-scrollbar-thumb {
+  background: var(--bubble-border);
+  border-radius: 2px;
+}
+
+.bubble-lines::-webkit-scrollbar-thumb:hover {
+  background: var(--bubble-text-secondary);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--bubble-text);
+  padding: 3px 0;
+  -webkit-app-region: no-drag;
+  border-radius: 6px;
+  transition:
+    color 0.24s ease,
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.28s ease,
+    gap 0.28s ease,
+    background-color 0.3s ease;
+}
+
+.line-name {
+  font-weight: 500;
+  color: var(--bubble-font-color, var(--bubble-text-secondary));
+  white-space: nowrap;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+  transition: color 0.24s ease, opacity 0.24s ease, font-size 0.24s ease;
+}
+
+.line-price {
+  font-weight: 600;
+  color: var(--bubble-font-color, var(--bubble-text));
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-width: 7.5ch;
+  margin-left: auto;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+  transition: color 0.24s ease, opacity 0.24s ease, font-size 0.24s ease;
+}
+
+/* PnL Separator */
+.pnl-separator {
+  height: 1px;
+  background: var(--bubble-border);
+  margin: 5px 0 3px;
+  opacity: 0.5;
+  -webkit-app-region: no-drag;
+  transition: opacity 0.24s ease, background-color 0.24s ease, margin 0.24s ease;
+}
+
+/* PnL Lines */
+.pnl-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 2px 0;
+  -webkit-app-region: no-drag;
+  border-radius: 6px;
+  transition:
+    color 0.24s ease,
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.28s ease,
+    gap 0.28s ease,
+    background-color 0.3s ease;
+}
+
+.pnl-line:last-of-type {
+  padding-bottom: 2px;
+}
+
+.pnl-line .line-name {
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.pnl-line .line-price {
+  font-weight: 700;
+  white-space: nowrap;
+  margin-left: auto;
+  min-width: 8.5ch;
+}
+
+.pnl-positive .line-price {
+  color: var(--price-up);
+}
+
+.pnl-negative .line-price {
+  color: var(--price-down);
+}
+
+/* ===== Context Menu Styling (handled by Electron) ===== */
+/* These styles will be applied when right-clicking */
+
+/* ===== Size Variants ===== */
+.bubble.compact {
+  width: 180px;
+  padding: 10px;
+}
+
+.bubble.large {
+  width: 240px;
+  padding: 14px;
+}
+
+/* ===== Opacity Control ===== */
+.bubble[data-opacity="0.7"] {
+  opacity: 0.7;
+}
+
+.bubble[data-opacity="0.8"] {
+  opacity: 0.8;
+}
+
+.bubble[data-opacity="0.9"] {
+  opacity: 0.9;
+}
+
+.bubble[data-opacity="1.0"] {
+  opacity: 1.0;
+}
+
+/* ===== Loading State ===== */
+.bubble.loading .bubble-lines::after {
+  content: '⏳';
+  display: block;
+  text-align: center;
+  padding: 8px;
+  opacity: 0.5;
+}
+
+/* ===== Empty State ===== */
+.bubble-lines:empty::after {
+  content: '暂无数据';
+  display: block;
+  text-align: center;
+  padding: 12px;
+  color: var(--bubble-text-secondary);
+  font-size: 12px;
+}
+
+/* ===== Responsive Font Sizes ===== */
+/* ===== Loading hint ===== */
+.loading-hint {
+  font-size: 11px;
+  color: var(--bubble-text-secondary);
+  padding: 2px 4px;
+  opacity: 0.75;
+  white-space: nowrap;
+  transition: color 0.24s ease, opacity 0.24s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .bubble-header,
+  .bubble-lines,
+  .line,
+  .pnl-line,
+  .pnl-separator,
+  .line-name,
+  .line-price,
+  .loading-hint {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body { font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
+
+.bubble.minimal, .bubble[data-minimal="true"] { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+
+/* Reserve the native Win7 grip above the prices without hover layout shifts. */
+html[data-runtime-profile="win7"] .bubble.minimal .bubble-header {
+  display: flex !important;
+  height: 18px !important;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transform: none;
+  opacity: 0 !important;
+}

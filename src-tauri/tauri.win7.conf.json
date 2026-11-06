@@ -1,0 +1,16 @@
+{
+  "bundle": {
+    "targets": [
+      "nsis"
+    ],
+    "createUpdaterArtifacts": false,
+    "windows": {
+      "minimumWebview2Version": "109.0.1518.78",
+      "webviewInstallMode": {
+        "type": "fixedRuntime",
+        "path": "webview2-fixed-runtime",
+        "silent": null
+      }
+    }
+  }
+}

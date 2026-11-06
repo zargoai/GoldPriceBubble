@@ -1,0 +1,17 @@
+.client-notifications { position: fixed; right: 12px; bottom: 12px; z-index: 1800; display: flex; flex-direction: column; gap: 10px; width: min(352px, calc(100vw - 24px)); max-height: calc(100dvh - 80px); overflow: auto; padding: 8px; pointer-events: none; scrollbar-width: thin; }
+.client-notice { flex: 0 0 auto; pointer-events: auto; padding: 16px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-primary); color: var(--text-primary); box-shadow: 0 2px 6px #0000000a; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.client-notice-heading { font-size: 14px; font-weight: 600; }
+.client-notice-message { margin: 6px 0 0; color: var(--text-secondary); white-space: pre-line; }
+.client-notice[data-type="error"] .client-notice-heading { color: var(--desktop-danger); }
+.client-notice-meter { height: 5px; margin-top: 14px; background: var(--border-color); border-radius: 4px; overflow: hidden; }
+.client-notice-meter[hidden] { display: none; }
+.client-notice-meter i { display: block; height: 100%; background: var(--desktop-accent); border-radius: inherit; transition: width .15s; }
+.client-notice-meter.is-indeterminate i { animation: notice-progress 1.4s ease-in-out infinite alternate; }
+.client-notice-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
+.client-notice-actions:empty { display: none; }
+.client-notice-actions button { min-height: 32px; padding: 4px 12px; border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-primary); background: transparent; font: inherit; cursor: pointer; }
+.client-notice-actions button.is-primary { background: var(--desktop-selected); border-color: var(--desktop-selected-border); color: var(--desktop-accent); }
+.client-notice button:focus-visible { outline: 2px solid var(--desktop-accent); outline-offset: 2px; }
+@keyframes notice-progress { to { transform: translateX(185%); } }
+@media (max-height: 460px) { .client-notifications { right: 8px; bottom: 8px; max-height: calc(100dvh - 64px); } .client-notice { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .client-notice-meter.is-indeterminate i { animation: none; } }

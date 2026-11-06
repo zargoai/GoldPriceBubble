@@ -1,0 +1,48 @@
+{
+  "name": "goldprice-desktop",
+  "version": "2.4.0",
+  "description": "Gold price desktop client (Tauri 2)",
+  "scripts": {
+    "frontend:dev": "vite --host 127.0.0.1 --port 5173",
+    "frontend:build": "vite build",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:windows:x64": "tauri build --target x86_64-pc-windows-msvc --bundles nsis",
+    "build:windows:win7": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/win7/build-win7.ps1",
+    "build:release": "node scripts/tauri-release.js --bundles nsis",
+    "build:release:windows:x64": "node scripts/tauri-release.js --target x86_64-pc-windows-msvc --bundles nsis",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "check": "cargo check --manifest-path src-tauri/Cargo.toml",
+    "build:all": "npm run build:release:windows:x64",
+    "setver": "node scripts/setver.js",
+    "updater:keygen": "tauri signer generate -w %USERPROFILE%/.tauri/goldprice-updater.key",
+    "build:macos": "tauri build --target universal-apple-darwin --bundles dmg",
+    "build:macos:arm64": "tauri build --target aarch64-apple-darwin --bundles dmg",
+    "build:macos:x64": "tauri build --target x86_64-apple-darwin --bundles dmg",
+    "demo": "node scripts/demo-server.mjs",
+    "test:frontend": "node --test scripts/tests/*.test.mjs",
+    "audit:source": "python scripts/check-public-source.py"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.2.0"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "@tauri-apps/plugin-fs": "^2.7.1",
+    "@tauri-apps/plugin-http": "^2.8.3",
+    "@tauri-apps/plugin-shell": "^2.6.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
+    "echarts": "^6.0.0",
+    "tdesign-vue-next": "^1.18.1",
+    "vue": "^3.5.25"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zargoai/GoldPriceBubble.git"
+  }
+}

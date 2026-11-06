@@ -1,0 +1,114 @@
+{
+  "build": {
+    "beforeBuildCommand": "npm run frontend:build",
+    "beforeDevCommand": "npm run frontend:dev",
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:5173"
+  },
+  "bundle": {
+    "active": true,
+    "category": "Finance",
+    "copyright": "Copyright (c) 2026 GoldPrice Contributors",
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "externalBin": [],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "allowDowngrades": true,
+      "wix": {
+        "language": "zh-CN"
+      },
+      "nsis": {
+        "template": null,
+        "compression": "lzma",
+        "installerIcon": "icons/icon.ico",
+        "installMode": "perMachine",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "displayLanguageSelector": false
+      }
+    },
+    "longDescription": "Real-time gold price monitoring desktop application",
+    "macOS": {
+      "entitlements": null,
+      "exceptionDomain": "",
+      "frameworks": [],
+      "providerShortName": null,
+      "signingIdentity": null
+    },
+    "resources": [
+      "../LICENSE.txt",
+      "../THIRD_PARTY_NOTICES.txt"
+    ],
+    "shortDescription": "Gold price monitor",
+    "linux": {
+      "deb": {
+        "depends": []
+      }
+    },
+    "licenseFile": "../LICENSE.txt",
+    "createUpdaterArtifacts": false
+  },
+  "productName": "GoldPrice",
+  "mainBinaryName": "goldprice",
+  "version": "2.4.0",
+  "identifier": "io.github.goldprice.desktop",
+  "plugins": {},
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "manager",
+        "backgroundColor": "#f5f7fa",
+        "title": "GoldPrice 管理界面",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 560,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": false,
+        "transparent": false,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "visible": false,
+        "center": true,
+        "url": "manager.html",
+        "useHttpsScheme": true
+      },
+      {
+        "label": "bubble",
+        "title": ".",
+        "width": 240,
+        "height": 120,
+        "resizable": false,
+        "fullscreen": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "center": false,
+        "url": "bubble.html",
+        "useHttpsScheme": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  }
+}

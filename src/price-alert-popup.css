@@ -1,0 +1,33 @@
+:root { font-family: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif; color: #182433; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+body { padding: 3px; }
+button { font: inherit; cursor: pointer; }
+.price-alert-popup { height: 100%; padding: 14px 18px; border: 1px solid #e3e8ef; border-radius: 12px; background: #fff; display: flex; flex-direction: column; overflow: hidden; cursor: pointer; }
+.price-alert-popup header { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.pa-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #647287; }
+.pa-brand svg { color: #0052d9; }
+.pa-close { display: grid; place-items: center; border: 0; background: transparent; color: #647287; font-size: 21px; width: 26px; height: 26px; margin-right: -5px; border-radius: 5px; }
+.pa-close:hover { background: #f0f3f7; }
+.pa-quote { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 0; flex: 1; width: 100%; text-align: left; color: inherit; background: transparent; border: 0; padding: 7px 0 12px; }
+.pa-market { font-size: 13px; font-weight: 500; }
+.pa-market > span { color: #647287; font-size: 11px; font-weight: 400; margin-left: 6px; }
+.pa-quote strong { font-size: 28px; font-weight: 600; letter-spacing: -.5px; line-height: 1.4; font-variant-numeric: tabular-nums; margin-top: 3px; }
+.pa-quote strong small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: #647287; }
+.pa-quote strong.pa-test { font-size: 18px; letter-spacing: 0; margin: 6px 0; }
+.pa-condition { font-size: 12px; line-height: 1.5; color: #647287; overflow-wrap: anywhere; }
+footer { border-top: 1px solid #e9ecf1; padding-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+footer > span { font-size: 12px; color: #647287; }
+.pa-open { flex-shrink: 0; min-height: 30px; border: 1px solid #0052d9; color: #fff; background: #0052d9; border-radius: 6px; font-size: 12px; font-weight: 500; padding: 4px 12px; }
+.pa-open:hover { background: #144fcc; border-color: #144fcc; }
+button:focus-visible { outline: 2px solid #5389ed; outline-offset: 1px; }
+button:disabled { cursor: default; }
+[data-theme="dark"] { color: #e5e5e5; }
+[data-theme="dark"] .price-alert-popup { background: #252525; border-color: #393939; }
+[data-theme="dark"] .pa-brand, [data-theme="dark"] .pa-condition, [data-theme="dark"] .pa-quote small, [data-theme="dark"] .pa-market > span, [data-theme="dark"] footer > span { color: #b5b5b5; }
+[data-theme="dark"] .pa-brand svg { color: #9bc5ff; }
+[data-theme="dark"] .pa-close { color: #c1c1c1; }
+[data-theme="dark"] .pa-close:hover { background: #363636; }
+[data-theme="dark"] footer { border-color: #393939; }
+[data-theme="dark"] .pa-open { background: #286bd1; border-color: #286bd1; color: #fff; }
+[data-theme="dark"] .pa-open:hover { background: #3277df; border-color: #3277df; }

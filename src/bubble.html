@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="bubble-booting">
+  <head>
+    <meta charset="UTF-8" />
+    <title>.</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body data-theme="light" data-theme-color="blue">
+    <div class="bubble" id="bubble-root" data-opacity="1.0">
+      <div class="bubble-header">
+        <span class="title">GOLDPRICE</span>
+        <div class="bubble-header-right">
+          <span class="status-dot offline" id="bubble-status-dot"></span>
+        </div>
+      </div>
+      <div class="bubble-lines" id="bubble-lines">
+        <!-- Dynamically generated price lines -->
+      </div>
+    </div>
+    <script type="module" src="/bubble-app.js"></script>
+  </body>
+</html>

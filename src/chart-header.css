@@ -1,0 +1,58 @@
+/* Quote, range summary and chart controls each have a distinct visual level. */
+.tdesign-manager-shell #view-chart { container: market-view / inline-size; }
+.tdesign-manager-shell #view-chart .chart-header { gap: 18px 28px; padding: 22px 24px 18px; }
+.tdesign-manager-shell #view-chart .chart-hero { gap: 8px; }
+.tdesign-manager-shell #view-chart .chart-hero-label { gap: 12px; }
+.tdesign-manager-shell #view-chart .chart-commodity-name { font-size: 14px; line-height: 22px; font-weight: 500; }
+.tdesign-manager-shell #view-chart .chart-currency-toggle { border-radius: 7px; }
+.tdesign-manager-shell #view-chart .chart-currency-btn { height: 26px; min-height: 26px; padding: 0 9px; font-size: 11px; font-weight: 500; }
+.chart-price-row { display: flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; }
+.chart-price-with-unit { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.tdesign-manager-shell #view-chart .chart-price-display { font-size: 34px; line-height: 44px; font-weight: 600; letter-spacing: -.6px; white-space: nowrap; }
+.chart-price-unit { color: var(--text-secondary); font-size: 13px; line-height: 20px; white-space: nowrap; }
+.chart-live-state { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+.chart-live-state i { width: 5px; height: 5px; border-radius: 50%; background: #9299a3; }
+.chart-live-state[data-status="live"] i { background: #28a46a; }
+.chart-live-state[data-status="waiting"] i { background: #ba8d3f; }
+.tdesign-manager-shell #view-chart #chart-alerts-btn { display: inline-flex; align-items: center; justify-content: center; position: relative; flex: 0 0 32px; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.tdesign-manager-shell #view-chart #chart-alerts-btn[hidden] { display: none; }
+.tdesign-manager-shell #view-chart #chart-alerts-btn:hover { background: var(--bg-hover); border-color: var(--border-light); color: var(--accent-primary); }
+.tdesign-manager-shell #view-chart #chart-alerts-btn.has-alert { background: var(--bg-active); color: var(--accent-primary); }
+#chart-alerts-btn i { display: none; position: absolute; right: 4px; top: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-primary); }
+#chart-alerts-btn.has-alert i { display: block; }
+.tdesign-manager-shell #view-chart .chart-change-display { min-height: 22px; gap: 8px; }
+.tdesign-manager-shell #view-chart .chg-pill { font-size: 12px; font-weight: 500; padding: 2px 7px; }
+.tdesign-manager-shell #view-chart .chg-pct { font-size: 12px; font-weight: 500; }
+.tdesign-manager-shell #view-chart .chg-period { font-size: 12px; opacity: 1; }
+.tdesign-manager-shell #view-chart .chart-mini-stats { align-self: center; gap: 22px; }
+.tdesign-manager-shell #view-chart .mini-stat { align-items: flex-start; gap: 6px; }
+.tdesign-manager-shell #view-chart .mini-stat + .mini-stat { border-left: 1px solid var(--border-light); padding-left: 22px; }
+.tdesign-manager-shell #view-chart .mini-label { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; font-weight: 400; opacity: 1; letter-spacing: 0; }
+.tdesign-manager-shell #view-chart .mini-val { font-size: 22px; line-height: 30px; font-weight: 500; letter-spacing: -.3px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.mini-marker { width: 4px; height: 4px; border-radius: 50%; background: var(--chart-up, #d95a65); }
+.mini-marker.low { background: var(--chart-dn, #27a287); }
+.tdesign-manager-shell #view-chart .chart-toolbar { padding-top: 16px; gap: 12px; border-color: var(--border-light); }
+body[data-theme] .tdesign-manager-shell #view-chart .gold-chart-container { height: clamp(400px, calc(100vh - 250px), 740px); min-height: 400px; flex-basis: 400px; }
+@media (max-height: 700px) {
+  body[data-theme] .tdesign-manager-shell #view-chart .gold-chart-container { height: clamp(340px, calc(100vh - 280px), 500px); min-height: 340px; flex-basis: 340px; }
+}
+@container market-view (max-width: 680px) {
+  .tdesign-manager-shell #view-chart .chart-header { padding: 18px; gap: 16px; }
+  .tdesign-manager-shell #view-chart .chart-price-display { font-size: 30px; line-height: 40px; }
+  .tdesign-manager-shell #view-chart .mini-val { font-size: 19px; line-height: 28px; }
+  .tdesign-manager-shell #view-chart .chart-mini-stats { gap: 14px; }
+  .tdesign-manager-shell #view-chart .mini-stat + .mini-stat { padding-left: 14px; }
+}
+@container market-view (max-width: 530px) {
+  .tdesign-manager-shell #view-chart .chart-header { grid-template-columns: minmax(0, 1fr); }
+  .tdesign-manager-shell #view-chart .chart-mini-stats { grid-column: 1; grid-row: 2; justify-content: start; gap: 22px; }
+  .tdesign-manager-shell #view-chart .mini-stat { flex-direction: row; align-items: baseline; gap: 10px; }
+  .tdesign-manager-shell #view-chart .mini-stat + .mini-stat { padding-left: 22px; }
+  .tdesign-manager-shell #view-chart .mini-val { font-size: 17px; line-height: 24px; }
+  .tdesign-manager-shell #view-chart .chart-toolbar { grid-row: 3; }
+}
+@container market-view (max-width: 380px) {
+  .tdesign-manager-shell #view-chart .chart-mini-stats { grid-auto-flow: row; gap: 8px; }
+  .tdesign-manager-shell #view-chart .mini-stat + .mini-stat { padding: 0; border: 0; }
+  .chart-price-row { gap: 6px; }
+}

@@ -1,0 +1,77 @@
+/* Neutral dark surfaces: reserve chromatic accents for actions and market data. */
+body[data-theme='dark'] {
+  --bg-secondary: #1c1c1c;
+  --bg-primary: #252525;
+  --bg-card: #252525;
+  --bg-hover: #333333;
+  --bg-active: #3a3a3a;
+  --text-primary: #e5e5e5;
+  --text-secondary: #b5b5b5;
+  --text-tertiary: #858585;
+  --border-color: #393939;
+  --border-light: #333333;
+  --desktop-soft: #2d2d2d;
+  --desktop-accent: #9bc5ff;
+  --desktop-action: #286bd1;
+  --desktop-action-hover: #3277df;
+  --desktop-selected: #333333;
+  --desktop-selected-border: #525252;
+  --desktop-danger: #eb8888;
+  --accent-primary: #8eb5ed;
+  --accent-hover: #a9c8f3;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 12px 32px #00000040;
+  --td-bg-color-page: var(--bg-secondary);
+  --td-bg-color-container: var(--bg-card);
+  --td-bg-color-container-hover: var(--bg-hover);
+  --td-text-color-primary: var(--text-primary);
+  --td-text-color-secondary: var(--text-secondary);
+  --td-component-border: var(--border-color);
+}
+body[data-theme='dark'] .tdesign-manager-shell.t-layout,
+body[data-theme='dark'] .tdesign-manager-shell :is(.main,.topbar,.content) { background: var(--bg-secondary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .sidebar { background: #292929 !important; box-shadow: none; }
+body[data-theme='dark'] .tdesign-manager-shell .sidebar-header { border-color: var(--border-color) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .sidebar-logo { color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .nav-item.t-button { color: var(--text-secondary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .nav-item.t-button:hover { background: var(--bg-hover) !important; border-color: transparent !important; color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .nav-item.t-button.active { background: #3a3a3a !important; border-color: transparent !important; color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .nav-item.active .nav-item-icon { background: transparent !important; color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell :is(.sidebar-copy,.topbar-last-update,.fetch-rate-hint,.text-secondary,.price-card-currency) { color: var(--text-secondary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell :is(.top-title,.section-title,.card-header h2,.switch-label,.price-card-name,.wc-btn) { color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .status-indicator { background: transparent !important; }
+body[data-theme='dark'] .tdesign-manager-shell .wc-btn:hover { background: var(--bg-hover) !important; }
+body[data-theme='dark'] .tdesign-manager-shell :is(.t-card,.content .card.t-card,.content .style-panel.t-card,#update-banner.t-card) { background: var(--bg-card) !important; border-color: var(--border-color) !important; box-shadow: none !important; }
+body[data-theme='dark'] .tdesign-manager-shell :is(.card-header,.preview-header) { border-color: var(--border-color) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .content .td-compat-field { background: #202020 !important; border-color: #454545 !important; color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .content .td-compat-field::placeholder { color: var(--text-tertiary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .content .td-compat-field:focus { border-color: var(--desktop-accent) !important; box-shadow: none !important; }
+body[data-theme='dark'] .tdesign-manager-shell :is(.gp-btn-secondary.t-button,.gp-segment-btn.t-button:not(.active),.rows-stepper,.badge-primary,.btn.btn-secondary.btn-small) { background: var(--desktop-soft) !important; border-color: #454545 !important; color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell :is(.gp-btn-secondary.t-button,.gp-segment-btn.t-button:not(.active)):hover { background: var(--bg-hover) !important; border-color: #5a5a5a !important; color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell :is(.gp-btn-primary.t-button,.gp-segment-btn.active.t-button) { background: var(--desktop-action) !important; border-color: var(--desktop-action) !important; color: #fff !important; }
+body[data-theme='dark'] .tdesign-manager-shell .gp-btn-primary.t-button:hover { background: var(--desktop-action-hover) !important; border-color: var(--desktop-action-hover) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .price-card { background: var(--bg-card) !important; border-color: var(--border-color) !important; box-shadow: none !important; }
+body[data-theme='dark'] .tdesign-manager-shell .price-card:hover { background: var(--bg-hover) !important; border-color: #505050 !important; }
+body[data-theme='dark'] .tdesign-manager-shell .price-card.selected { background: #27364a !important; border-color: #658cbd !important; box-shadow: none !important; }
+body[data-theme='dark'] .tdesign-manager-shell .price-card-value { color: var(--text-primary) !important; }
+body[data-theme='dark'] .tdesign-manager-shell .price-checkbox { background: #242424 !important; border-color: #707070 !important; }
+body[data-theme='dark'] .tdesign-manager-shell .price-checkbox:checked { background: var(--desktop-action) !important; border-color: #8db9f3 !important; }
+body[data-theme='dark'] .tdesign-manager-shell .gp-td-switch.switch { background: #505050; }
+body[data-theme='dark'] .tdesign-manager-shell .gp-td-switch.switch:hover { background: #606060; }
+body[data-theme='dark'] .tdesign-manager-shell .gp-td-switch.switch:has(input:checked),
+body[data-theme='dark'] .tdesign-manager-shell .gp-td-switch.switch.gp-td-switch-checked { background: var(--desktop-action); border-color: var(--desktop-action); }
+body[data-theme='dark'] :is(.chart-header,.chart-toolbar,.chart-mini-stats,.eula-header,.eula-footer,.ticket-modal,.modal-box,.eula-box,.warehouse-dialog) { background: var(--bg-card); border-color: var(--border-color); color: var(--text-primary); }
+body[data-theme='dark'] .chart-header { background: var(--bg-card); }
+body[data-theme='dark'] :is(.history-item-detailed:hover,.ticket-item,.ticket-detail,.ticket-reply,.ticket-upload-area) { background: var(--desktop-soft); border-color: var(--border-color); }
+body[data-theme='dark'] .client-notice { background: #2c2c2c; box-shadow: 0 2px 8px #00000020; }
+body[data-theme='dark'] .tdesign-manager-shell .warehouse-item:hover { background: var(--bg-hover); border-color: #505050; }
+body[data-theme='dark'] .tdesign-manager-shell .font-tube-cell.active { background: var(--desktop-action); }
+body[data-theme='dark'] .tdesign-manager-shell .warehouse-hero-actions .gp-btn-danger.t-button { background: transparent !important; border-color: #505050 !important; color: var(--desktop-danger) !important; }
+body[data-theme='dark'] :is(.settings-about-id,.history-time,.history-after,.modal-subtitle) { color: var(--text-secondary); }
+body[data-theme='dark'] #post-download-overlay .gp-btn-primary { background: var(--desktop-action); border-color: var(--desktop-action); color: #fff; }
+body[data-theme='dark'] #post-download-overlay .gp-btn-primary:hover { background: var(--desktop-action-hover); border-color: var(--desktop-action-hover); }
+body[data-theme='dark'] #post-download-overlay .update-confirm-modal { background: #292929; box-shadow: 0 12px 36px #00000040; }
+body[data-theme='dark'] #post-download-overlay .update-confirm-notes { background: #232323; }
+/* Initial focus belongs to the dialog, not to a preselected action. */
+#post-download-overlay .update-confirm-modal:focus { outline: none; }
